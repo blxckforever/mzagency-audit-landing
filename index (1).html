@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mzagency — AI systems for trades businesses that don't miss a lead</title>
+<meta name="description" content="We help trades businesses generate more leads, save admin time, and grow faster with practical AI systems — without the complexity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13151A;
+    --panel:#1A1D24;
+    --bone:#EDEAE2;
+    --grey:#8B8F99;
+    --amber:#D98E4A;
+    --amber-dim: rgba(217,142,74,0.14);
+    --line: rgba(237,234,226,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; font-weight:500; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  section{padding:120px 0;}
+  @media (max-width:720px){ section{padding:72px 0;} }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(19,21,26,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .brand{font-family:'Fraunces',serif; font-size:19px; font-weight:600; letter-spacing:0.01em;}
+  .brand span{color:var(--amber);}
+  .nav-cta{
+    font-size:13px; font-weight:600; letter-spacing:0.02em;
+    padding:10px 18px; border:1px solid var(--amber); border-radius:2px;
+    text-decoration:none; transition:background 0.2s ease, color 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--amber); color:var(--ink);}
+
+  /* HERO */
+  .hero{padding:96px 0 80px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--amber); font-weight:600; margin-bottom:28px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; background:var(--amber); border-radius:50%; display:inline-block;}
+  .hero h1{
+    font-size:clamp(34px, 5.4vw, 62px);
+    line-height:1.06;
+    max-width:820px;
+    color:var(--bone);
+  }
+  .hero h1 em{font-style:italic; color:var(--amber);}
+  .hero-sub{
+    margin-top:26px; font-size:18px; color:var(--grey); max-width:560px; font-weight:400;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--amber); color:var(--ink); font-weight:600; font-size:14px;
+    padding:15px 26px; border-radius:2px; text-decoration:none; letter-spacing:0.01em;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 24px rgba(217,142,74,0.25);}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--bone); font-weight:600; font-size:14px;
+    padding:15px 26px; border-radius:2px; text-decoration:none;
+  }
+  .btn-ghost:hover{border-color:var(--grey);}
+
+  /* TICKER — signature element: missed call becomes booked job */
+  .ticker-panel{
+    margin-top:64px; border:1px solid var(--line); background:var(--panel);
+    border-radius:4px; padding:0; overflow:hidden;
+  }
+  .ticker-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 22px; border-bottom:1px solid var(--line); font-size:12px; color:var(--grey);
+    letter-spacing:0.06em; text-transform:uppercase;
+  }
+  .ticker-rows{padding:6px 0;}
+  .ticker-row{
+    display:grid; grid-template-columns:100px 1fr auto; align-items:center; gap:16px;
+    padding:14px 22px; font-size:14px; border-bottom:1px solid var(--line);
+    opacity:0; transform:translateY(6px);
+    animation:rowIn 0.5s ease forwards;
+  }
+  .ticker-row:last-child{border-bottom:none;}
+  .ticker-row:nth-child(1){animation-delay:0.1s;}
+  .ticker-row:nth-child(2){animation-delay:0.3s;}
+  .ticker-row:nth-child(3){animation-delay:0.5s;}
+  .ticker-row:nth-child(4){animation-delay:0.9s;}
+  .ticker-row:nth-child(5){animation-delay:1.3s;}
+  @keyframes rowIn{to{opacity:1; transform:translateY(0);}}
+  .t-time{color:var(--grey); font-variant-numeric:tabular-nums;}
+  .t-status{
+    justify-self:start; font-size:12px; font-weight:600; padding:3px 9px; border-radius:20px;
+  }
+  .t-missed{background:rgba(217,142,74,0.0); color:#C97C6B; border:1px solid rgba(201,124,107,0.35);}
+  .t-answered{background:var(--amber-dim); color:var(--amber); border:1px solid rgba(217,142,74,0.35);}
+  .t-value{justify-self:end; color:var(--grey); font-variant-numeric:tabular-nums;}
+  .t-value.won{color:var(--bone); font-weight:600;}
+
+  /* SECTION HEADERS */
+  .section-label{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber);
+    font-weight:600; margin-bottom:16px;
+  }
+  .section-title{font-size:clamp(26px, 3.4vw, 38px); max-width:640px; color:var(--bone);}
+  .section-title + p{margin-top:18px; color:var(--grey); max-width:560px; font-size:16px;}
+
+  /* PROBLEM STATS */
+  .problem{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:56px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .stat-grid{grid-template-columns:1fr;} }
+  .stat-cell{background:var(--panel); padding:40px 32px;}
+  .stat-num{font-family:'Fraunces',serif; font-size:52px; color:var(--amber); line-height:1;}
+  .stat-label{margin-top:14px; color:var(--grey); font-size:14px; max-width:280px;}
+  .quote-strip{
+    margin-top:56px; padding-top:40px; border-top:1px solid var(--line);
+    display:flex; gap:40px; flex-wrap:wrap;
+  }
+  .quote-item{flex:1; min-width:220px; font-style:italic; color:var(--bone); font-size:16px; font-family:'Fraunces',serif; font-weight:300;}
+  .quote-item span{display:block; margin-top:10px; font-style:normal; font-family:'Inter',sans-serif; font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:0.08em;}
+
+  /* OFFER */
+  .offer-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:56px; align-items:start;}
+  @media (max-width:820px){ .offer-grid{grid-template-columns:1fr; gap:40px;} }
+  .offer-list{list-style:none;}
+  .offer-list li{
+    display:flex; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); align-items:flex-start;
+  }
+  .offer-list li:first-child{padding-top:0;}
+  .offer-num{font-family:'Fraunces',serif; color:var(--amber); font-size:14px; min-width:24px; padding-top:2px;}
+  .offer-list h3{font-size:16px; font-weight:600; color:var(--bone); font-family:'Inter',sans-serif;}
+  .offer-list p{color:var(--grey); font-size:14px; margin-top:4px;}
+  .price-card{
+    border:1px solid var(--amber); border-radius:4px; padding:40px 36px; background:var(--panel);
+    position:sticky; top:100px;
+  }
+  .price-card .tag{font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); font-weight:600;}
+  .price-card h3{font-size:26px; margin-top:14px; color:var(--bone);}
+  .price-card .price{font-family:'Fraunces',serif; font-size:44px; color:var(--amber); margin-top:16px;}
+  .price-card .price small{font-family:'Inter',sans-serif; font-size:14px; color:var(--grey); font-weight:400;}
+  .price-card .includes{margin-top:24px; color:var(--grey); font-size:14px;}
+  .price-card .includes li{margin-top:10px; padding-left:18px; position:relative; list-style:none;}
+  .price-card .includes li::before{content:'—'; position:absolute; left:0; color:var(--amber);}
+  .price-card .btn-primary{display:block; text-align:center; margin-top:28px; width:100%;}
+
+  /* PROCESS */
+  .process-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:56px;}
+  @media (max-width:820px){ .process-grid{grid-template-columns:1fr;} }
+  .process-card{border:1px solid var(--line); padding:32px 28px; border-radius:4px;}
+  .process-step{font-family:'Fraunces',serif; font-size:13px; color:var(--amber); letter-spacing:0.06em;}
+  .process-card h3{margin-top:14px; font-size:19px; color:var(--bone);}
+  .process-card p{margin-top:10px; color:var(--grey); font-size:14px;}
+
+  /* CTA / FORM */
+  .cta-section{background:var(--panel); border-top:1px solid var(--line);}
+  .cta-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  @media (max-width:820px){ .cta-grid{grid-template-columns:1fr;} }
+  .cta-grid h2{font-size:clamp(26px,3.4vw,36px);}
+  .cta-grid p{margin-top:18px; color:var(--grey); font-size:16px; max-width:440px;}
+  .cta-list{margin-top:28px; color:var(--grey); font-size:14px;}
+  .cta-list li{margin-top:10px; list-style:none; padding-left:18px; position:relative;}
+  .cta-list li::before{content:'✓'; position:absolute; left:0; color:var(--amber);}
+  form{display:flex; flex-direction:column; gap:14px;}
+  label{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--grey); margin-bottom:6px; display:block;}
+  input, textarea{
+    width:100%; background:var(--ink); border:1px solid var(--line); color:var(--bone);
+    padding:14px 16px; border-radius:2px; font-family:'Inter',sans-serif; font-size:15px;
+  }
+  input:focus, textarea:focus{outline:2px solid var(--amber); outline-offset:1px; border-color:var(--amber);}
+  textarea{resize:vertical; min-height:100px;}
+  form .btn-primary{border:none; cursor:pointer; margin-top:6px; font-size:15px; padding:16px;}
+  .form-note{font-size:12px; color:var(--grey); margin-top:4px;}
+  #form-status{font-size:14px; margin-top:8px; display:none;}
+
+  footer{padding:48px 0; border-top:1px solid var(--line);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer p{color:var(--grey); font-size:13px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">mz<span>agency</span></div>
+    <a class="nav-cta" href="#audit">Get your free audit</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI systems for UK trades businesses</div>
+    <h1>Stop losing jobs to a phone that <em>rang out.</em></h1>
+    <p class="hero-sub">We build AI systems that answer every call, qualify every lead, and follow up automatically — so your business keeps growing without you working more hours.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#audit">Book a free AI growth audit</a>
+      <a class="btn-ghost" href="#offer">See what's included</a>
+    </div>
+
+    <div class="ticker-panel" role="img" aria-label="Example of a missed call being automatically answered and converted into a booked job">
+      <div class="ticker-head">
+        <span>Live call log — before mzagency</span>
+        <span>Today</span>
+      </div>
+      <div class="ticker-rows">
+        <div class="ticker-row">
+          <span class="t-time">08:41</span>
+          <span class="t-status t-missed">Missed call</span>
+          <span class="t-value">Unanswered — no callback</span>
+        </div>
+        <div class="ticker-row">
+          <span class="t-time">11:15</span>
+          <span class="t-status t-missed">Missed call</span>
+          <span class="t-value">Unanswered — no callback</span>
+        </div>
+        <div class="ticker-row">
+          <span class="t-time">14:02</span>
+          <span class="t-status t-missed">Missed call</span>
+          <span class="t-value">Went to the next plumber on Google</span>
+        </div>
+        <div class="ticker-row">
+          <span class="t-time">16:30</span>
+          <span class="t-status t-answered">AI answered</span>
+          <span class="t-value">Boiler repair, EN5 — quote requested</span>
+        </div>
+        <div class="ticker-row">
+          <span class="t-time">16:31</span>
+          <span class="t-status t-answered">Booked</span>
+          <span class="t-value won">£340 job confirmed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="section-label">The problem</div>
+    <h2 class="section-title">Every missed call is a job you'll never know you lost.</h2>
+    <p>There's no line item for it. No report. Just slightly slower growth, explained away as a quiet week.</p>
+
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num">62%</div>
+        <div class="stat-label">of calls to small businesses go unanswered during a normal working day.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">85%</div>
+        <div class="stat-label">of those callers never ring back — they call the next result on Google instead.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">£500+</div>
+        <div class="stat-label">is the typical value of a single missed enquiry. You never find out which one it was.</div>
+      </div>
+    </div>
+
+    <div class="quote-strip">
+      <div class="quote-item">"I don't have time to write content, chase leads, or learn a new tool. I want results."<span>Trades business owner</span></div>
+      <div class="quote-item">"I tried ChatGPT once. It wasn't obviously useful, so I moved on."<span>Trades business owner</span></div>
+      <div class="quote-item">"My customers want to talk to a real person — I don't want AI to make this feel less personal."<span>Trades business owner</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <div class="section-label">The offer</div>
+    <h2 class="section-title">Everything your business needs to stop missing revenue.</h2>
+    <p>One package. No jargon, no "ecosystem," no months-long rollout. A working system, live in days.</p>
+
+    <div class="offer-grid">
+      <ul class="offer-list">
+        <li>
+          <span class="offer-num">01</span>
+          <div><h3>Modern landing page</h3><p>A fast, mobile-first site built to convert visitors into enquiries — not just look nice.</p></div>
+        </li>
+        <li>
+          <span class="offer-num">02</span>
+          <div><h3>AI chatbot &amp; call handling</h3><p>Answers FAQs, qualifies leads, and books appointments 24/7 — even after hours.</p></div>
+        </li>
+        <li>
+          <span class="offer-num">03</span>
+          <div><h3>Automated follow-up</h3><p>Every enquiry gets an instant reply and a follow-up sequence, with nothing left to chase manually.</p></div>
+        </li>
+        <li>
+          <span class="offer-num">04</span>
+          <div><h3>Lead capture, done properly</h3><p>Instant quote requests and enquiry forms wired straight into your inbox.</p></div>
+        </li>
+        <li>
+          <span class="offer-num">05</span>
+          <div><h3>One strategy call</h3><p>We walk through the results together and map the next highest-leverage fix.</p></div>
+        </li>
+      </ul>
+
+      <div class="price-card">
+        <div class="tag">AI Growth Starter</div>
+        <h3>Get set up, properly.</h3>
+        <div class="price">£500<small> – £1,000 / project</small></div>
+        <ul class="includes">
+          <li>Landing page + AI chatbot</li>
+          <li>Email &amp; follow-up automation</li>
+          <li>Lead capture setup</li>
+          <li>One strategy call included</li>
+          <li>Live within days, not months</li>
+        </ul>
+        <a class="btn-primary" href="#audit">Book your free audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Three steps. No homework required on your end.</h2>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-step">STEP 01</div>
+        <h3>Free AI growth audit</h3>
+        <p>30 minutes. We look at your business and show you three specific ways AI could save time or win more leads — no pitch, just the findings.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">STEP 02</div>
+        <h3>We build it</h3>
+        <p>Your landing page, chatbot, and follow-up automation, built and wired together. You review it before it goes live.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">STEP 03</div>
+        <h3>You go live</h3>
+        <p>The system answers, qualifies, and follows up while you keep running the business. We check in and optimise from there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="audit">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div>
+        <div class="section-label">Free AI growth audit</div>
+        <h2>See exactly where you're losing leads — before you spend anything.</h2>
+        <p>30 minutes. We review your current setup and show you three specific ways AI could save time or win more enquiries for your business.</p>
+        <ul class="cta-list">
+          <li>No cost, no obligation</li>
+          <li>Built for trades &amp; service businesses</li>
+          <li>Straightforward, no jargon</li>
+        </ul>
+      </div>
+
+      <form id="audit-form" action="https://formspree.io/f/mdenalop" method="POST">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required>
+        </div>
+        <div>
+          <label for="business">Business name</label>
+          <input id="business" name="business" type="text" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel">
+        </div>
+        <div>
+          <label for="message">What's your biggest bottleneck right now?</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <button class="btn-primary" type="submit">Book my free audit</button>
+        <p id="form-status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:15px;">mz<span>agency</span></div>
+    <p>&copy; <span id="year"></span> mzagency — Practical AI systems for trades businesses. London, UK.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('audit-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.style.display = 'block';
+    status.style.color = '#8B8F99';
+    status.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.style.color = '#D98E4A';
+        status.textContent = "Got it — I'll follow up within 24 hours.";
+        form.reset();
+      } else {
+        status.style.color = '#C97C6B';
+        status.textContent = 'Something went wrong. Try again or email directly.';
+      }
+    } catch (err) {
+      status.style.color = '#C97C6B';
+      status.textContent = 'Something went wrong. Try again or email directly.';
+    }
+  });
+</script>
+
+</body>
+</html>
